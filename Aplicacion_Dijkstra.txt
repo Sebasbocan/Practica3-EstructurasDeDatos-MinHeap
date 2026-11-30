@@ -1,0 +1,13 @@
+APLICACION DE LOS MONTICULOS EN EL ALGORITMO DE DIJKSTRA
+
+El algoritmo de Dijkstra se utiliza para encontrar las rutas de menor costo desde un vertice de origen hacia los demas vertices de un grafo con pesos no negativos.
+
+Un monticulo minimo puede utilizarse para organizar los vertices que todavia deben procesarse. En esta estructura, el elemento con la menor distancia conocida queda en la cima, por lo que se puede consultar y extraer rapidamente.
+
+Durante la ejecucion del algoritmo, primero se asigna distancia cero al vertice de origen y una distancia infinita a los demas vertices. Luego, se inserta el vertice de origen en el monticulo. En cada iteracion se elimina el elemento con la distancia mas pequena. Despues se revisan sus vertices vecinos y se calcula si pasar por el vertice actual permite encontrar una distancia menor.
+
+Cuando se encuentra una ruta mas corta hacia un vecino, se actualiza su distancia y se incorpora esa nueva prioridad a la estructura. El proceso continua hasta que no queden vertices pendientes o hasta que se alcance el destino, si solo se necesita una ruta especifica.
+
+El uso de un monticulo minimo permite seleccionar eficientemente el siguiente vertice con menor distancia. Con una cola de prioridad implementada mediante un monticulo binario, las operaciones de insercion y extraccion del minimo tienen un costo de O(log n), mientras que consultar el minimo tiene un costo de O(1). Esto hace que Dijkstra sea mas eficiente que buscar repetidamente el menor valor recorriendo una lista completa.
+
+En resumen, el monticulo minimo ayuda a mantener ordenados por prioridad los vertices que se deben visitar, facilitando que el algoritmo de Dijkstra explore primero las rutas que, hasta ese momento, tienen el menor costo.
